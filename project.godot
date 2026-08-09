@@ -19,9 +19,6 @@ config/icon="res://icon.svg"
 
 GameState="*res://autoload/game_state.gd"
 NumberFormat="*res://autoload/number_format.gd"
-MCPScreenshot="*res://addons/godot_mcp/mcp_screenshot_service.gd"
-MCPInputService="*res://addons/godot_mcp/mcp_input_service.gd"
-MCPGameInspector="*res://addons/godot_mcp/mcp_game_inspector_service.gd"
 
 [display]
 

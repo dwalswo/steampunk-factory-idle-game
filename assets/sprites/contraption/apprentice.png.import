@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cogkhtm6wpc45"
-path="res://.godot/imported/gear_sprocket_small.png-bafe74ca66159b11cce529054d54936a.ctex"
+uid="uid://cn2ipjx2vyelm"
+path="res://.godot/imported/apprentice.png-c03ba56bde29144e72ff5ebaee61ec07.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/gears/gear_sprocket_small.png"
-dest_files=["res://.godot/imported/gear_sprocket_small.png-bafe74ca66159b11cce529054d54936a.ctex"]
+source_file="res://assets/sprites/contraption/apprentice.png"
+dest_files=["res://.godot/imported/apprentice.png-c03ba56bde29144e72ff5ebaee61ec07.ctex"]
 
 [params]
 

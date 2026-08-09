@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/upgrade.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gears/gear_brass_click.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "overclocked_servos"
+display_name = "Overclocked Servos"
+description = "Doubles the scrap you gain per click, once more."
+cost = 5000000.0
+icon = ExtResource("2")
+target_type = "click"
+target_building_id = ""
+multiplier = 2.0
+unlock_building_id = ""
+unlock_owned_count = 1
+unlock_lifetime_scrap = 4000000.0
+unlock_total_buildings = 0

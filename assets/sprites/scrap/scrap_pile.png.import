@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cv6misuo67mxi"
-path="res://.godot/imported/gear_brass_medium.png-a10e3c1e18f59cf4b81f7bd91833c5d8.ctex"
+uid="uid://cy8lxr0nsjlr7"
+path="res://.godot/imported/scrap_pile.png-a4285ca99ef991d13e1637335b4a64c7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/gears/gear_brass_medium.png"
-dest_files=["res://.godot/imported/gear_brass_medium.png-a10e3c1e18f59cf4b81f7bd91833c5d8.ctex"]
+source_file="res://assets/sprites/scrap/scrap_pile.png"
+dest_files=["res://.godot/imported/scrap_pile.png-a4285ca99ef991d13e1637335b4a64c7.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfpxsx3u2cjih"
-path="res://.godot/imported/scrap_ingot.png-e1f88ef6b8ec56640762c990fd9cce3e.ctex"
+uid="uid://cjk547xc6d5sd"
+path="res://.godot/imported/conveyor_roller.png-0894fba9ddf8da85be91de70ff5a0bdb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ingot/scrap_ingot.png"
-dest_files=["res://.godot/imported/scrap_ingot.png-e1f88ef6b8ec56640762c990fd9cce3e.ctex"]
+source_file="res://assets/sprites/conveyor/conveyor_roller.png"
+dest_files=["res://.godot/imported/conveyor_roller.png-0894fba9ddf8da85be91de70ff5a0bdb.ctex"]
 
 [params]
 

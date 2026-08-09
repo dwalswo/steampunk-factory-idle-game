@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1u8qrsqd8ri2"
-path="res://.godot/imported/anvil.png-147d422e295b53a66583fd507f4f8364.ctex"
+uid="uid://bfoc0hhq3ry5c"
+path="res://.godot/imported/gear_press.png-00194d8cae6e84eeaa01a5bca109ae38.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/anvil/anvil.png"
-dest_files=["res://.godot/imported/anvil.png-147d422e295b53a66583fd507f4f8364.ctex"]
+source_file="res://assets/sprites/workshop/gear_press.png"
+dest_files=["res://.godot/imported/gear_press.png-00194d8cae6e84eeaa01a5bca109ae38.ctex"]
 
 [params]
 

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/achievement.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "million_scrap"
+display_name = "Scrapocalypse"
+description = "Earn 1,000,000 Scrap in total."
+condition_type = "scrap_earned"
+condition_building_id = ""
+condition_target = 1000000.0

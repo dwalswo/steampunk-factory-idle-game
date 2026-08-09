@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://s0oy2r004lbu"]
 
 [ext_resource type="Script" uid="uid://772pakrat0um" path="res://scenes/main.gd" id="1_0bbpv"]
-[ext_resource type="Texture2D" uid="uid://cfpxsx3u2cjih" path="res://assets/sprites/ingot/scrap_ingot.png" id="2_rarhs"]
+[ext_resource type="Texture2D" uid="uid://cy8lxr0nsjlr7" path="res://assets/sprites/scrap/scrap_pile.png" id="2_0bbpv"]
 [ext_resource type="Texture2D" uid="uid://b408uoah2x33f" path="res://assets/sprites/gears/gear_brass_click.png" id="3_vcsgt"]
+[ext_resource type="AudioStream" uid="uid://bbkkachmq3it" path="res://assets/audio/click.wav" id="4_c01mt"]
+[ext_resource type="AudioStream" uid="uid://bepw8jx2xgbqm" path="res://assets/audio/purchase.wav" id="5_nxtc6"]
+[ext_resource type="AudioStream" uid="uid://n812ci80r24" path="res://assets/audio/rebuild_fanfare.wav" id="6_jlsqs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c01mt"]
 bg_color = Color(0.22, 0.16, 0.11, 1)
@@ -52,7 +55,7 @@ theme_override_constants/separation = 12
 [node name="ScrapIcon" type="TextureRect" parent="Layout/TopBar/TopBarMargin/TopBarH" unique_id=443191402]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-texture = ExtResource("2_rarhs")
+texture = ExtResource("2_0bbpv")
 expand_mode = 1
 stretch_mode = 5
 
@@ -71,9 +74,25 @@ text = "+0.0/s"
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CreditsButton" type="Button" parent="Layout/TopBar/TopBarMargin/TopBarH" unique_id=317995684]
+[node name="FrenzyLabel" type="Label" parent="Layout/TopBar/TopBarMargin/TopBarH" unique_id=722006889]
+visible = false
 layout_mode = 2
-text = "Credits"
+theme_override_colors/font_color = Color(1, 0.55, 0.15, 1)
+theme_override_font_sizes/font_size = 18
+text = "FRENZY x3 (30s)"
+
+[node name="BlueprintsLabel" type="Label" parent="Layout/TopBar/TopBarMargin/TopBarH" unique_id=639744207]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.7, 0.6, 1)
+text = "Blueprints: 0 (x1.00)"
+
+[node name="RebuildButton" type="Button" parent="Layout/TopBar/TopBarMargin/TopBarH" unique_id=1930867588]
+layout_mode = 2
+text = "Rebuild Factory"
+
+[node name="MenuButton" type="MenuButton" parent="Layout/TopBar/TopBarMargin/TopBarH" unique_id=1353581921]
+layout_mode = 2
+text = "Menu"
 
 [node name="Body" type="HBoxContainer" parent="Layout" unique_id=1177290831]
 layout_mode = 2
@@ -121,28 +140,69 @@ theme_override_constants/margin_bottom = 12
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="BuildingsHeader" type="Label" parent="Layout/Body/RightPanel/RightMargin/RightVBox" unique_id=413799307]
+[node name="BuildingsHeaderRow" type="HBoxContainer" parent="Layout/Body/RightPanel/RightMargin/RightVBox" unique_id=725252559]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BuildingsHeader" type="Label" parent="Layout/Body/RightPanel/RightMargin/RightVBox/BuildingsHeaderRow" unique_id=1083685852]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 20
 text = "Buildings"
 
-[node name="BuildingScroll" type="ScrollContainer" parent="Layout/Body/RightPanel/RightMargin/RightVBox" unique_id=1283838274]
+[node name="HeaderSpacer" type="Control" parent="Layout/Body/RightPanel/RightMargin/RightVBox/BuildingsHeaderRow" unique_id=1403239001]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BuyAmountRow" type="HBoxContainer" parent="Layout/Body/RightPanel/RightMargin/RightVBox/BuildingsHeaderRow" unique_id=1683345124]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BuyX1" type="Button" parent="Layout/Body/RightPanel/RightMargin/RightVBox/BuildingsHeaderRow/BuyAmountRow" unique_id=91767933]
+custom_minimum_size = Vector2(44, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+button_pressed = true
+text = "x1"
+
+[node name="BuyX10" type="Button" parent="Layout/Body/RightPanel/RightMargin/RightVBox/BuildingsHeaderRow/BuyAmountRow" unique_id=56930553]
+custom_minimum_size = Vector2(44, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+text = "x10"
+
+[node name="BuyX100" type="Button" parent="Layout/Body/RightPanel/RightMargin/RightVBox/BuildingsHeaderRow/BuyAmountRow" unique_id=1729251857]
+custom_minimum_size = Vector2(44, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+text = "x100"
+
+[node name="BuyMax" type="Button" parent="Layout/Body/RightPanel/RightMargin/RightVBox/BuildingsHeaderRow/BuyAmountRow" unique_id=1045424854]
+custom_minimum_size = Vector2(44, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+text = "Max"
+
+[node name="BuildingScroll" type="ScrollContainer" parent="Layout/Body/RightPanel/RightMargin/RightVBox" unique_id=2097929663]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="BuildingList" type="VBoxContainer" parent="Layout/Body/RightPanel/RightMargin/RightVBox/BuildingScroll" unique_id=1623049616]
+[node name="BuildingList" type="VBoxContainer" parent="Layout/Body/RightPanel/RightMargin/RightVBox/BuildingScroll" unique_id=1878170841]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="UpgradesHeader" type="Label" parent="Layout/Body/RightPanel/RightMargin/RightVBox" unique_id=1568513361]
+[node name="UpgradesHeader" type="Label" parent="Layout/Body/RightPanel/RightMargin/RightVBox" unique_id=43916649]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 20
 text = "Upgrades"
 
-[node name="UpgradeStrip" type="HFlowContainer" parent="Layout/Body/RightPanel/RightMargin/RightVBox" unique_id=1133773978]
+[node name="UpgradeStrip" type="HFlowContainer" parent="Layout/Body/RightPanel/RightMargin/RightVBox" unique_id=2051509527]
 layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
@@ -154,3 +214,90 @@ size = Vector2i(480, 360)
 [node name="CreditsText" type="RichTextLabel" parent="CreditsDialog" unique_id=704225232]
 custom_minimum_size = Vector2(440, 300)
 fit_content = true
+
+[node name="StatsDialog" type="AcceptDialog" parent="." unique_id=1464464154]
+title = "Statistics"
+size = Vector2i(440, 380)
+
+[node name="StatsText" type="RichTextLabel" parent="StatsDialog" unique_id=36404744]
+custom_minimum_size = Vector2(400, 320)
+fit_content = true
+
+[node name="SettingsDialog" type="AcceptDialog" parent="." unique_id=1042418481]
+title = "Settings"
+size = Vector2i(380, 220)
+
+[node name="SettingsMargin" type="MarginContainer" parent="SettingsDialog" unique_id=52883512]
+custom_minimum_size = Vector2(340, 160)
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="SettingsVBox" type="VBoxContainer" parent="SettingsDialog/SettingsMargin" unique_id=312690562]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="MuteCheckButton" type="CheckButton" parent="SettingsDialog/SettingsMargin/SettingsVBox" unique_id=104259420]
+layout_mode = 2
+text = "Mute Sound"
+
+[node name="ResetSaveButton" type="Button" parent="SettingsDialog/SettingsMargin/SettingsVBox" unique_id=880535498]
+layout_mode = 2
+text = "Reset Save..."
+
+[node name="AchievementsDialog" type="AcceptDialog" parent="." unique_id=592092083]
+title = "Achievements"
+size = Vector2i(500, 440)
+
+[node name="AchievementsScroll" type="ScrollContainer" parent="AchievementsDialog" unique_id=1659557228]
+custom_minimum_size = Vector2(460, 380)
+
+[node name="AchievementsList" type="VBoxContainer" parent="AchievementsDialog/AchievementsScroll" unique_id=2069267039]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="RebuildDialog" type="AcceptDialog" parent="." unique_id=1455878216]
+title = "Rebuild Factory"
+size = Vector2i(420, 260)
+
+[node name="RebuildMargin" type="MarginContainer" parent="RebuildDialog" unique_id=242912942]
+custom_minimum_size = Vector2(380, 200)
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="RebuildVBox" type="VBoxContainer" parent="RebuildDialog/RebuildMargin" unique_id=2001870053]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="RebuildText" type="Label" parent="RebuildDialog/RebuildMargin/RebuildVBox" unique_id=373231416]
+layout_mode = 2
+text = "Rebuild info"
+autowrap_mode = 3
+
+[node name="RebuildConfirmButton" type="Button" parent="RebuildDialog/RebuildMargin/RebuildVBox" unique_id=1404520030]
+layout_mode = 2
+text = "Rebuild Now"
+
+[node name="RebuildConfirmDialog" type="ConfirmationDialog" parent="." unique_id=1253179784]
+title = "Confirm Rebuild"
+dialog_text = "This will reset your Scrap, buildings, and upgrades for permanent Blueprints. Continue?"
+
+[node name="ResetConfirmDialog" type="ConfirmationDialog" parent="." unique_id=25824909]
+title = "Confirm Reset"
+dialog_text = "This permanently deletes ALL progress, including Blueprints and achievements. This cannot be undone. Continue?"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1336073118]
+stream = ExtResource("4_c01mt")
+volume_db = -8.0
+
+[node name="PurchaseSound" type="AudioStreamPlayer" parent="." unique_id=711996081]
+stream = ExtResource("5_nxtc6")
+volume_db = -10.0
+
+[node name="FanfareSound" type="AudioStreamPlayer" parent="." unique_id=1974021461]
+stream = ExtResource("6_jlsqs")
+volume_db = -6.0

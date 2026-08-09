@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/upgrade.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/workshop/gear_press.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "tempered_dies"
+display_name = "Tempered Dies"
+description = "Doubles every Gear Press's output."
+cost = 650000.0
+icon = ExtResource("2")
+target_type = "building"
+target_building_id = "gear_press"
+multiplier = 2.0
+unlock_building_id = "gear_press"
+unlock_owned_count = 1
+unlock_lifetime_scrap = 0.0
+unlock_total_buildings = 0

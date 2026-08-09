@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/achievement.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ten_buildings"
+display_name = "Small Operation"
+description = "Own 10 buildings in total."
+condition_type = "total_buildings"
+condition_building_id = ""
+condition_target = 10.0

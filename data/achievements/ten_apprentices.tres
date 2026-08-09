@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/achievement.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ten_apprentices"
+display_name = "Full Crew"
+description = "Own 10 Apprentices."
+condition_type = "building_owned"
+condition_building_id = "apprentice"
+condition_target = 10.0
