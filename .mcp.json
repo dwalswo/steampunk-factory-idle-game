@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "godot-mcp-pro": {
+      "command": "node",
+      "args": [
+        "C:/godot-mcp-pro-v1.16.0/server/build/index.js"
+      ]
+    }
+  }
+}

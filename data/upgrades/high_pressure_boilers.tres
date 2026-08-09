@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/upgrade.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/furnace/coal_furnace.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "high_pressure_boilers"
+display_name = "High-Pressure Boilers"
+description = "Doubles every Coal Furnace's output."
+cost = 5000.0
+icon = ExtResource("2")
+target_type = "building"
+target_building_id = "coal_furnace"
+multiplier = 2.0
+unlock_building_id = "coal_furnace"
+unlock_owned_count = 1

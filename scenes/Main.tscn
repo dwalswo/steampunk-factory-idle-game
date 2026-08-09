@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://s0oy2r004lbu"]
+
+[ext_resource type="Script" uid="uid://772pakrat0um" path="res://scenes/main.gd" id="1_0bbpv"]
+[ext_resource type="Texture2D" uid="uid://cfpxsx3u2cjih" path="res://assets/sprites/ingot/scrap_ingot.png" id="2_rarhs"]
+[ext_resource type="Texture2D" uid="uid://b408uoah2x33f" path="res://assets/sprites/gears/gear_brass_click.png" id="3_vcsgt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c01mt"]
+bg_color = Color(0.22, 0.16, 0.11, 1)
+border_width_bottom = 3
+border_color = Color(0.55, 0.38, 0.18, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nxtc6"]
+bg_color = Color(0.18, 0.13, 0.09, 1)
+border_width_left = 3
+border_color = Color(0.55, 0.38, 0.18, 1)
+
+[node name="Main" type="Control" unique_id=682933333]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_0bbpv")
+
+[node name="Background" type="ColorRect" parent="." unique_id=280683047]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.13, 0.1, 0.08, 1)
+
+[node name="Layout" type="VBoxContainer" parent="." unique_id=157176998]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="TopBar" type="PanelContainer" parent="Layout" unique_id=1035860152]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c01mt")
+
+[node name="TopBarMargin" type="MarginContainer" parent="Layout/TopBar" unique_id=1291031606]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="TopBarH" type="HBoxContainer" parent="Layout/TopBar/TopBarMargin" unique_id=1363971667]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ScrapIcon" type="TextureRect" parent="Layout/TopBar/TopBarMargin/TopBarH" unique_id=443191402]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("2_rarhs")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScrapLabel" type="Label" parent="Layout/TopBar/TopBarMargin/TopBarH" unique_id=1556766699]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "0 scrap"
+
+[node name="RateLabel" type="Label" parent="Layout/TopBar/TopBarMargin/TopBarH" unique_id=305093470]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.7, 0.6, 1)
+text = "+0.0/s"
+
+[node name="Spacer" type="Control" parent="Layout/TopBar/TopBarMargin/TopBarH" unique_id=380621388]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CreditsButton" type="Button" parent="Layout/TopBar/TopBarMargin/TopBarH" unique_id=317995684]
+layout_mode = 2
+text = "Credits"
+
+[node name="Body" type="HBoxContainer" parent="Layout" unique_id=1177290831]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="ClickArea" type="CenterContainer" parent="Layout/Body" unique_id=1977891444]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ClickVBox" type="VBoxContainer" parent="Layout/Body/ClickArea" unique_id=1024281867]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ClickButton" type="TextureButton" parent="Layout/Body/ClickArea/ClickVBox" unique_id=2043803427]
+custom_minimum_size = Vector2(220, 220)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_vcsgt")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="ClickHint" type="Label" parent="Layout/Body/ClickArea/ClickVBox" unique_id=41900593]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Click the gear to gather scrap!"
+horizontal_alignment = 1
+
+[node name="RightPanel" type="PanelContainer" parent="Layout/Body" unique_id=946712517]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_nxtc6")
+
+[node name="RightMargin" type="MarginContainer" parent="Layout/Body/RightPanel" unique_id=419120823]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="RightVBox" type="VBoxContainer" parent="Layout/Body/RightPanel/RightMargin" unique_id=47374104]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BuildingsHeader" type="Label" parent="Layout/Body/RightPanel/RightMargin/RightVBox" unique_id=413799307]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Buildings"
+
+[node name="BuildingScroll" type="ScrollContainer" parent="Layout/Body/RightPanel/RightMargin/RightVBox" unique_id=1283838274]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BuildingList" type="VBoxContainer" parent="Layout/Body/RightPanel/RightMargin/RightVBox/BuildingScroll" unique_id=1623049616]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="UpgradesHeader" type="Label" parent="Layout/Body/RightPanel/RightMargin/RightVBox" unique_id=1568513361]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Upgrades"
+
+[node name="UpgradeStrip" type="HFlowContainer" parent="Layout/Body/RightPanel/RightMargin/RightVBox" unique_id=1133773978]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="CreditsDialog" type="AcceptDialog" parent="." unique_id=1356316008]
+title = "Credits"
+size = Vector2i(480, 360)
+
+[node name="CreditsText" type="RichTextLabel" parent="CreditsDialog" unique_id=704225232]
+custom_minimum_size = Vector2(440, 300)
+fit_content = true

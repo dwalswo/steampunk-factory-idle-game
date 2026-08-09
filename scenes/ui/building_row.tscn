@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://btpxb1j5gfewg"]
+
+[ext_resource type="Script" uid="uid://bbpsx38lno3e6" path="res://scenes/ui/building_row.gd" id="1_hpvif"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpvif"]
+bg_color = Color(0.24, 0.19, 0.14, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="BuildingRow" type="PanelContainer" unique_id=469742775]
+theme_override_styles/panel = SubResource("StyleBoxFlat_hpvif")
+script = ExtResource("1_hpvif")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1425304837]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="HBox" type="HBoxContainer" parent="Margin" unique_id=1716582833]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="Margin/HBox" unique_id=1269118855]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="Margin/HBox" unique_id=1486202785]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLabel" type="Label" parent="Margin/HBox/Info" unique_id=183673270]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Building"
+
+[node name="DescLabel" type="Label" parent="Margin/HBox/Info" unique_id=997385188]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.7, 0.62, 1)
+theme_override_font_sizes/font_size = 11
+text = "Description"
+autowrap_mode = 3
+
+[node name="Stats" type="VBoxContainer" parent="Margin/HBox" unique_id=248435478]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+
+[node name="OwnedLabel" type="Label" parent="Margin/HBox/Stats" unique_id=312966355]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Owned: 0"
+horizontal_alignment = 2
+
+[node name="ProdLabel" type="Label" parent="Margin/HBox/Stats" unique_id=471990347]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "+0/s each"
+horizontal_alignment = 2
+
+[node name="BuyButton" type="Button" parent="Margin/HBox" unique_id=208919787]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Buy
+0"
+
+[connection signal="pressed" from="Margin/HBox/BuyButton" to="." method="_on_buy_button_pressed"]

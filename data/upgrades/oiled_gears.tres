@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/upgrade.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/anvil/anvil.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "oiled_gears"
+display_name = "Oiled Gears"
+description = "Doubles every Apprentice's output."
+cost = 500.0
+icon = ExtResource("2")
+target_type = "building"
+target_building_id = "apprentice"
+multiplier = 2.0
+unlock_building_id = "apprentice"
+unlock_owned_count = 1

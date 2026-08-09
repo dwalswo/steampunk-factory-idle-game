@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/building.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/furnace/brass_foundry.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "brass_foundry"
+display_name = "Brass Foundry"
+description = "Pours molten scrap by the vat."
+base_cost = 1400000.0
+base_production = 1400.0
+icon = ExtResource("2")
